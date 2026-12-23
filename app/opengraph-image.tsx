@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
           color: colors.mutedForeground,
         }}
       >
-        webdevkaleem.dev
+        webdevkaleem.com
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         <div
@@ -67,7 +67,7 @@ export default function OpenGraphImage() {
             color: colors.mutedForeground,
           }}
         >
-          Full Stack Developer | Next.js | TypeScript
+          Full Stack Developer, building Raabta AI
         </div>
       </div>
     </div>,

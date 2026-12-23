@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import PageWrapper from "@/components/page-wrapper";
 import { siteConfig } from "@/lib/seo";
+import FeaturedProject from "./_components/featured-project";
 import Hero from "./_components/hero";
 import Projects from "./_components/projects";
 
 export const metadata: Metadata = {
-  title: "Home",
+  title: { absolute: siteConfig.title },
   description:
-    "Explore the portfolio of Kaleem Bhatti (webdevkaleem): modern full stack projects, product-focused UI, and Next.js development work.",
+    "Portfolio of Kaleem Bhatti (webdevkaleem), the full stack developer behind Raabta AI. Selected projects, product-focused UI and Next.js work.",
   alternates: {
     canonical: "/",
   },
@@ -15,14 +16,15 @@ export const metadata: Metadata = {
     url: "/",
     title: siteConfig.title,
     description:
-      "Explore the portfolio of Kaleem Bhatti (webdevkaleem): modern full stack projects, product-focused UI, and Next.js development work.",
+      "Portfolio of Kaleem Bhatti (webdevkaleem), the full stack developer behind Raabta AI. Selected projects, product-focused UI and Next.js work.",
   },
 };
 
 export default function Home() {
   return (
-    <PageWrapper>
+    <PageWrapper className="pb-12">
       <Hero />
+      <FeaturedProject />
       <Projects />
     </PageWrapper>
   );

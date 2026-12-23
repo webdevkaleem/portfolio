@@ -1,6 +1,7 @@
-import { Loader2 } from "lucide-react";
+import { ArrowUpRight, Loader2 } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import PageWrapper from "@/components/page-wrapper";
 import { RandomizedTextEffect } from "@/components/ui/randomized-text-effect";
 import { siteConfig } from "@/lib/seo";
@@ -8,7 +9,7 @@ import { siteConfig } from "@/lib/seo";
 export const metadata: Metadata = {
   title: "Info",
   description:
-    "Learn more about Kaleem Bhatti, a full stack developer focused on Next.js, TypeScript, UI design, and modern web applications.",
+    "Learn more about Kaleem Bhatti, the designer and full stack developer behind Raabta AI and KALEEM & CO.",
   alternates: {
     canonical: "/info",
   },
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     url: "/info",
     title: `Info | ${siteConfig.name}`,
     description:
-      "Background and developer profile for Kaleem Bhatti, including stack focus and project interests.",
+      "Background and developer profile for Kaleem Bhatti, the developer behind Raabta AI.",
   },
 };
 
@@ -35,14 +36,34 @@ export default function InfoPage() {
           <RandomizedTextEffect
             as="p"
             content={`
-            I'm Kaleem Bhatti, a web developer specializing in the T3 stack,
-            particularly with Next.js and its app router. <br />
+            I'm Kaleem Bhatti, a designer and full stack developer in
+            Pakistan. I build web products with Next.js and TypeScript, from
+            the first sketch to the live site. <br />
             <br />
-            After spending a couple of years navigating through tutorial hell,
-            I've emerged with a solid foundation in modern web technologies and
-            a keen interest in building dynamic web applications.
+            My main project is Raabta AI, which answers customers on WhatsApp
+            for Pakistani businesses. I designed and built it end to end, and
+            it's now open to everyone. <br />
+            <br />
+            I also run KALEEM & CO, a one-person product studio that builds web
+            products for other people.
             `}
           />
+
+          <div className="flex flex-wrap gap-x-8">
+            <Link
+              href="/projects/raabta"
+              className="inline-flex min-h-11 items-center gap-1 hover:underline"
+            >
+              ABOUT RAABTA AI
+            </Link>
+            <Link
+              href="https://www.kaleemco.com"
+              target="_blank"
+              className="inline-flex min-h-11 items-center gap-1 hover:underline"
+            >
+              KALEEMCO.COM <ArrowUpRight className="size-3" />
+            </Link>
+          </div>
         </div>
 
         {/* Right Column - Scrollable Project Gallery */}

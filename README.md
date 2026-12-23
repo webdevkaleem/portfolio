@@ -1,6 +1,6 @@
 <h1>Portfolio</h1>
 
-<p>Personal portfolio website built with Next.js to showcase selected work, toolbox, background, and contact links.</p>
+<p>Personal portfolio website built with Next.js to showcase selected work, including [Raabta AI](https://www.raabtaai.com), plus toolbox, background, and contact links.</p>
 
 Live: [webdevkaleem.com](https://webdevkaleem.com)
 

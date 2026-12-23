@@ -67,7 +67,7 @@ export default function TwitterImage() {
             color: colors.mutedForeground,
           }}
         >
-          Portfolio | Projects | Contact
+          Full Stack Developer, building Raabta AI
         </div>
       </div>
     </div>,

@@ -27,7 +27,7 @@ export const siteConfig = {
   shortName: "webdevkaleem",
   title: "Kaleem Bhatti | Full Stack Developer",
   description:
-    "Portfolio of Kaleem Bhatti (webdevkaleem), a full stack developer focused on modern Next.js applications, UI design, and product-minded web development.",
+    "Portfolio of Kaleem Bhatti (webdevkaleem), the full stack developer behind Raabta AI. I design and build web products with Next.js and TypeScript.",
   creator: "Kaleem Bhatti",
   xHandle: "@webdevkaleem",
   url: resolveSiteUrl(),
@@ -35,6 +35,8 @@ export const siteConfig = {
   keywords: [
     "Kaleem Bhatti",
     "webdevkaleem",
+    "Raabta AI",
+    "KALEEM & CO",
     "Full Stack Developer",
     "Next.js Developer",
     "React Developer",
@@ -48,6 +50,8 @@ export const siteRoutes = [
   "/",
   "/info",
   "/contact",
+  "/toolbox",
+  "/projects/raabta",
   "/projects/shopnextify",
   "/projects/uploadthingui",
 ] as const;

@@ -92,6 +92,11 @@ export default function RootLayout({
     name: siteConfig.name,
     url: siteConfig.url,
     jobTitle: "Full Stack Developer",
+    worksFor: {
+      "@type": "Organization",
+      name: "KALEEM & CO",
+      url: "https://www.kaleemco.com",
+    },
     sameAs: [
       "https://github.com/webdevkaleem",
       "https://www.linkedin.com/in/webdevkaleem",

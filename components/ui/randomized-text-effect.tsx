@@ -116,6 +116,8 @@ export function RandomizedTextEffect<TTag extends SupportedTag = "p">({
   }, [plainContent, randomizedCharacters]);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     let isCancelled = false;
     const wait = (ms: number) =>
       new Promise((resolve) => setTimeout(resolve, ms));

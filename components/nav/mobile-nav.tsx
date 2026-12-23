@@ -20,7 +20,7 @@ export default function MobileNav() {
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
-      <SheetTrigger className={"md:hidden"}>
+      <SheetTrigger className={"md:hidden"} aria-label="Open menu">
         <Menu />
       </SheetTrigger>
       <SheetContent>

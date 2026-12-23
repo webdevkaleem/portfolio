@@ -1,4 +1,5 @@
 import {
+  Building2,
   Github,
   Linkedin,
   type LucideIcon,
@@ -53,18 +54,25 @@ export default function ContactPage() {
       className: "sm:col-span-3 lg:col-span-2",
     },
     {
+      content: "KALEEM & CO",
+      href: "https://www.kaleemco.com",
+      icon: Building2,
+      description: "Hire my product studio",
+      className: "sm:col-span-3 lg:col-span-2",
+    },
+    {
       content: "X (Twitter)",
       href: "https://x.com/webdevkaleem",
       icon: Twitter,
       description: "Follow for quick updates",
-      className: "sm:col-span-3 lg:col-span-3",
+      className: "sm:col-span-3 lg:col-span-2",
     },
     {
       content: "DISCORD",
       href: "https://discordapp.com/users/1311592758258958337",
       icon: MessageCircle,
       description: "Drop me a message",
-      className: "sm:col-span-3 lg:col-span-3",
+      className: "sm:col-span-3 lg:col-span-2",
     },
   ];
 

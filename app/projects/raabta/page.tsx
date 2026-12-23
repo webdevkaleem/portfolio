@@ -6,9 +6,8 @@ import PageWrapper from "@/components/page-wrapper";
 import {
   Carousel,
   CarouselContent,
+  CarouselControls,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 import { RandomizedTextEffect } from "@/components/ui/randomized-text-effect";
 import { siteConfig } from "@/lib/seo";
@@ -176,17 +175,14 @@ export default function RaabtaPage() {
         <div className="flex-1 min-w-0 md:pr-2">
           {/* Mobile: carousel */}
           <Carousel className="md:hidden w-full">
-            <CarouselContent className="ml-0">
+            <CarouselContent className="-ml-3">
               {gallery.map((item, idx) => (
-                <CarouselItem key={item.src} className="pl-0">
-                  <GalleryFigure {...item} sizes="100vw" priority={idx === 0} />
+                <CarouselItem key={item.src} className="basis-[90%] pl-3">
+                  <GalleryFigure {...item} sizes="90vw" priority={idx === 0} />
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <div className="flex items-center gap-2 mt-4">
-              <CarouselPrevious className="static translate-y-0" />
-              <CarouselNext className="static translate-y-0" />
-            </div>
+            <CarouselControls total={gallery.length} />
           </Carousel>
 
           {/* Desktop: stacked full-width images */}
@@ -219,8 +215,8 @@ function GalleryFigure({
   priority,
 }: (typeof gallery)[number] & { sizes: string; priority: boolean }) {
   return (
-    <figure className="flex flex-col gap-3">
-      <div className="relative aspect-video overflow-hidden rounded-sm border border-border/60">
+    <figure className="flex h-full flex-col max-md:overflow-hidden max-md:rounded-sm max-md:border max-md:border-border/70 max-md:bg-foreground/5 md:gap-3">
+      <div className="relative aspect-video overflow-hidden border-border/60 max-md:border-b md:rounded-sm md:border">
         <Image
           src={src}
           alt={alt}
@@ -233,7 +229,7 @@ function GalleryFigure({
           <Loader2 className="size-4 animate-spin" />
         </div>
       </div>
-      <figcaption className="flex flex-col gap-1 leading-relaxed lg:grid lg:grid-cols-4 lg:gap-4">
+      <figcaption className="flex flex-col gap-1 leading-relaxed max-md:gap-2 max-md:p-4 lg:grid lg:grid-cols-4 lg:gap-4">
         <span>{title}</span>
         <span className="text-muted-foreground lg:col-span-3">{caption}</span>
       </figcaption>

@@ -8,9 +8,8 @@ import { buttonVariants } from "@/components/ui/button";
 import {
   Carousel,
   CarouselContent,
+  CarouselControls,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 
 const projects = [
@@ -46,7 +45,7 @@ export default function Projects() {
       }}
       className="w-full select-none"
     >
-      <CarouselContent className="-ml-4">
+      <CarouselContent className="-ml-3 md:-ml-4">
         {projects.map((project, index) => {
           const isHovered = hoveredIndex === index;
           const isAnyHovered = hoveredIndex !== null;
@@ -55,16 +54,16 @@ export default function Projects() {
           return (
             <CarouselItem
               key={`project-${index}-${project.image}`}
-              className="pl-4 basis-5/6 md:basis-1/2"
+              className="basis-[90%] pl-3 md:basis-1/2 md:pl-4"
             >
               <div
-                className={`group relative flex flex-col gap-1 transition-all duration-500 ease-out ${
+                className={`group relative flex h-full flex-col transition-all max-md:overflow-hidden max-md:rounded-sm max-md:border max-md:border-border/70 max-md:bg-foreground/5 md:gap-1 duration-500 ease-out ${
                   shouldDim ? "blur-sm opacity-50" : "blur-0 opacity-100"
                 } ${isHovered ? "z-10" : ""}`}
               >
                 <Link
                   href={project.href}
-                  className="relative overflow-hidden bg-foreground/15 dark:bg-foreground/10 rounded-sm aspect-video"
+                  className="relative overflow-hidden bg-foreground/15 dark:bg-foreground/10 aspect-video max-md:border-b md:rounded-sm"
                   onMouseEnter={() => setHoveredIndex(index)}
                   onMouseLeave={() => setHoveredIndex(null)}
                 >
@@ -72,7 +71,7 @@ export default function Projects() {
                     src={project.image}
                     alt={`${project.name} project preview`}
                     fill
-                    sizes="(max-width: 768px) 83vw, 50vw"
+                    sizes="(max-width: 768px) 90vw, 50vw"
                     className={`object-cover transition-all duration-500 origin-bottom ${
                       isHovered ? "shadow-md shadow-white/20" : "shadow-none"
                     } ${shouldDim ? "scale-y-[0.85]" : "scale-y-100"}`}
@@ -81,7 +80,7 @@ export default function Projects() {
                     <Loader2 className="size-4 animate-spin" />
                   </div>
                 </Link>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between max-md:px-4 max-md:pt-4">
                   <p
                     className={`transition-opacity duration-500 ${shouldDim ? "opacity-40" : "opacity-100"}`}
                   >
@@ -100,7 +99,7 @@ export default function Projects() {
                     </Link>
                   </div>
                 </div>
-                <p className="text-muted-foreground">
+                <p className="text-muted-foreground max-md:px-4 max-md:pt-1 max-md:pb-4">
                   {project.description}, {project.year}
                 </p>
               </div>
@@ -108,10 +107,7 @@ export default function Projects() {
           );
         })}
       </CarouselContent>
-      <div className="flex items-center gap-2 mt-4 md:hidden">
-        <CarouselPrevious className="static translate-y-0" />
-        <CarouselNext className="static translate-y-0" />
-      </div>
+      <CarouselControls total={projects.length} className="md:hidden" />
     </Carousel>
   );
 }

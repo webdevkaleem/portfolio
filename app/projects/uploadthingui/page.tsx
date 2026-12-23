@@ -6,9 +6,8 @@ import PageWrapper from "@/components/page-wrapper";
 import {
   Carousel,
   CarouselContent,
+  CarouselControls,
   CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
 } from "@/components/ui/carousel";
 import { RandomizedTextEffect } from "@/components/ui/randomized-text-effect";
 import { siteConfig } from "@/lib/seo";
@@ -136,18 +135,18 @@ export default function UploadThingUIPage() {
         </div>
 
         {/* Right Column - Scrollable Project Gallery */}
-        <div className="flex-1 md:pr-2">
+        <div className="flex-1 min-w-0 md:pr-2">
           {/* Mobile: carousel */}
           <Carousel className="md:hidden w-full">
-            <CarouselContent className="ml-0">
+            <CarouselContent className="-ml-3">
               {galleryImages.map(({ id, src }, idx) => (
-                <CarouselItem key={id} className="pl-0">
+                <CarouselItem key={id} className="basis-[90%] pl-3">
                   <div className="relative aspect-video">
                     <Image
                       src={src}
                       alt={`UploadThing UI Project ${idx + 1}`}
                       fill
-                      sizes="100vw"
+                      sizes="90vw"
                       className="object-contain"
                       priority={idx < 2}
                     />
@@ -158,10 +157,7 @@ export default function UploadThingUIPage() {
                 </CarouselItem>
               ))}
             </CarouselContent>
-            <div className="flex items-center gap-2 mt-4">
-              <CarouselPrevious className="static translate-y-0" />
-              <CarouselNext className="static translate-y-0" />
-            </div>
+            <CarouselControls total={galleryImages.length} />
           </Carousel>
 
           {/* Desktop: stacked full-width images */}

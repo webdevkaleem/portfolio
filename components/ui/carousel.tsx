@@ -230,10 +230,59 @@ function CarouselNext({
   );
 }
 
+/** Mobile footer for a carousel: position, progress and arrows. */
+function CarouselControls({
+  total,
+  className,
+}: {
+  total: number;
+  className?: string;
+}) {
+  const { api } = useCarousel();
+  const [current, setCurrent] = React.useState(0);
+
+  React.useEffect(() => {
+    if (!api) return;
+    const update = () => setCurrent(api.selectedScrollSnap());
+    update();
+    api.on("select", update);
+    api.on("reInit", update);
+
+    return () => {
+      api.off("select", update);
+      api.off("reInit", update);
+    };
+  }, [api]);
+
+  return (
+    <div
+      data-slot="carousel-controls"
+      className={cn("mt-4 flex items-center gap-4", className)}
+    >
+      <p className="shrink-0 tabular-nums" aria-live="polite">
+        <span className="sr-only">Slide </span>
+        {current + 1}
+        <span className="text-muted-foreground"> / {total}</span>
+      </p>
+      <div aria-hidden className="h-px flex-1 bg-border">
+        <div
+          className="h-px origin-left bg-foreground transition-transform duration-300 ease-out motion-reduce:transition-none"
+          style={{ transform: `scaleX(${(current + 1) / total})` }}
+        />
+      </div>
+      <div className="flex gap-2">
+        <CarouselPrevious className="static size-11 translate-y-0" />
+        <CarouselNext className="static size-11 translate-y-0" />
+      </div>
+    </div>
+  );
+}
+
 export {
   type CarouselApi,
   Carousel,
   CarouselContent,
+  CarouselControls,
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
